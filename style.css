@@ -1,0 +1,733 @@
+/* ============================================================
+   style.css — Zaio Netflix-style Landing Page
+  
+   ============================================================ */
+
+/* ============================================================
+   1. CSS CUSTOM PROPERTIES 
+============================================================ */
+:root {
+  --red:          #E50914;
+  --red-dark:     #b0060f;
+  --black:        #000000;
+  --dark:         #141414;
+  --surface:      #1a1a1a;
+  --surface2:     #222222;
+  --border:       #333333;
+  --white:        #ffffff;
+  --muted:        #aaaaaa;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --radius:       4px;
+  --transition:   0.25s ease;
+}
+
+/* ============================================================
+   2. RESET & BASE
+============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ============================================================
+   3. NAVBAR
+============================================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 4%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.92), transparent);
+}
+
+/* Netflix SVG logo sizing */
+.logo {
+  width: 80px;      
+  height: auto;
+
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+.navbar__links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.navbar__links a {
+  font-size: 0.875rem;
+  color: var(--muted);
+  transition: color var(--transition);
+}
+
+.navbar__links a:hover {
+  color: var(--white);
+}
+
+/* ============================================================
+   4. BUTTONS
+============================================================ */
+.btn-signin {
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.btn-signin:hover {
+  background: var(--red-dark);
+  transform: scale(1.04);
+}
+
+.btn-cta {
+  display: inline-block;
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  padding: 0.9rem 2.5rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: var(--radius);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  width: 100%;
+  text-align: center;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-cta:hover {
+  background: var(--red-dark);
+  transform: scale(1.02);
+  box-shadow: 0 6px 24px rgba(229, 9, 20, 0.4);
+}
+
+/* Hero CTA — auto width, larger padding */
+.btn-cta--hero {
+  width: auto;
+  padding: 1rem 2.8rem;
+  font-size: 1.05rem;
+}
+
+/* ============================================================
+   5. HERO SECTION
+============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 4%;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(20, 20, 20, 0.4) 50%,
+      rgba(20, 20, 20, 0.9) 80%,
+      var(--dark) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 59px,
+      rgba(229, 9, 20, 0.04) 60px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 59px,
+      rgba(229, 9, 20, 0.04) 60px
+    ),
+    #0a0a0a;
+}
+
+/* Animated red glow behind heading */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60vw;
+  height: 40vh;
+  background: radial-gradient(ellipse, rgba(229, 9, 20, 0.18), transparent 70%);
+  pointer-events: none;
+  animation: pulse 4s ease-in-out infinite alternate;
+}
+
+.hero__badge {
+  display: inline-block;
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0.3rem 0.9rem;
+  border-radius: 2px;
+  margin-bottom: 1.2rem;
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+  animation: fadeUp 0.7s ease 0.1s both;
+}
+
+.hero__title span {
+  color: var(--red);
+}
+
+.hero__sub {
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  color: #cccccc;
+  max-width: 580px;
+  margin: 0 auto 2rem;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+
+.hero__meta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+
+.hero__meta span {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.3rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ============================================================
+   6. KEYFRAME ANIMATIONS 
+============================================================ */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* ============================================================
+   7. GET STARTED SECTION
+============================================================ */
+.get-started {
+  background: var(--dark);
+  padding: 5rem 4%;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.get-started h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: 1px;
+  margin-bottom: 0.75rem;
+}
+
+.get-started > p {
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 auto 2rem;
+}
+
+.get-started form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.form-row {
+  display: flex;
+  width: 100%;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 200px;
+}
+
+.form-group label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.form-group input::placeholder {
+  color: #666666;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--red);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.form-group select option {
+  background: var(--dark);
+}
+
+.form-note {
+  font-size: 0.75rem;
+  color: #666666;
+  margin-top: 0.5rem;
+}
+
+/* ============================================================
+   8. FEATURES STRIP
+============================================================ */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
+
+.feature-card {
+  padding: 2.5rem 2rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+
+.feature-card:hover {
+  background: rgba(229, 9, 20, 0.05);
+}
+
+.feature-card:last-child {
+  border-right: none;
+}
+
+.feature-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.feature-card p {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   9. SHARED SECTION LABEL
+============================================================ */
+.section-label {
+  display: block;
+  color: var(--red);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 0.75rem;
+}
+
+/* ============================================================
+   10. VIDEO SECTION
+============================================================ */
+.video-section {
+  padding: 5rem 4%;
+  text-align: center;
+  background: var(--dark);
+}
+
+.video-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.video-section p {
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+}
+
+.video-wrapper {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+.video-wrapper video {
+  width: 100%;
+  display: block;
+  background: #000000;
+}
+
+/* Red accent bar at bottom of video frame */
+.video-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30%;
+  height: 3px;
+  background: var(--red);
+}
+
+/* ============================================================
+   11. COURSES TABLE SECTION
+============================================================ */
+.courses-section {
+  padding: 5rem 4%;
+}
+
+.courses-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 1px;
+  margin-bottom: 2rem;
+}
+
+.course-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.course-table thead tr {
+  background: var(--red);
+}
+
+.course-table thead th {
+  padding: 0.9rem 1.2rem;
+  text-align: left;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.75rem;
+}
+
+.course-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+
+.course-table tbody tr:hover {
+  background: rgba(229, 9, 20, 0.07);
+}
+
+.course-table td {
+  padding: 0.9rem 1.2rem;
+  color: #cccccc;
+}
+
+.course-table td:first-child {
+  color: var(--white);
+  font-weight: 500;
+}
+
+/* Level badges */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-beginner {
+  background: rgba(46, 213, 115, 0.15);
+  color: #2ed573;
+}
+
+.badge-inter {
+  background: rgba(255, 165, 2, 0.15);
+  color: #ffa502;
+}
+
+.badge-advanced {
+  background: rgba(229, 9, 20, 0.2);
+  color: #ff4757;
+}
+
+/* ============================================================
+   12. FAQ SECTION
+   Collapsible via
+============================================================ */
+.faq {
+  padding: 5rem 4%;
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+}
+
+.faq h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 1px;
+  margin-bottom: 2.5rem;
+}
+
+.faq-list {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faq-list details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+
+.faq-list details[open] {
+  border-color: var(--red);
+}
+
+.faq-list details summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--transition), color var(--transition);
+}
+
+.faq-list details summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list details summary:hover {
+  background: var(--surface2);
+}
+
+.faq-list details[open] summary {
+  color: var(--red);
+}
+
+/* + / × icon via CSS pseudo-element, no JS */
+.faq-list details summary::after {
+  content: '+';
+  font-size: 1.6rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform var(--transition), color var(--transition);
+}
+
+.faq-list details[open] summary::after {
+  content: '\00D7';
+  color: var(--red);
+  transform: rotate(90deg);
+}
+
+.faq-list details p {
+  padding: 1rem 1.5rem 1.5rem;
+  color: var(--muted);
+  line-height: 1.75;
+  font-size: 0.95rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ============================================================
+   13. FOOTER
+============================================================ */
+footer {
+  background: var(--black);
+  border-top: 1px solid var(--border);
+  padding: 3rem 4% 2rem;
+  font-size: 0.8rem;
+  color: #555555;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.footer-col h4 {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-col ul li a {
+  color: #555555;
+  transition: color var(--transition);
+}
+
+.footer-col ul li a:hover {
+  color: var(--white);
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  color: #444444;
+  font-size: 0.75rem;
+}
+
+/* Netflix SVG logo in footer */
+.footer-logo {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+
+/* ============================================================
+   14. RESPONSIVE — MOBILE (max-width: 768px)
+============================================================ */
+@media (max-width: 768px) {
+  .navbar__links {
+    display: none;
+  }
+
+  .hero {
+    min-height: 90vh;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .feature-card {
+    border-right: none;
+  }
+
+  .courses-section {
+    overflow-x: auto;
+  }
+
+  .faq-list details summary {
+    font-size: 0.95rem;
+    padding: 1rem 1.1rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+        PAGE SETUP
+  ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaio – Banele's Netflix page with Zaio content.</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='12' fill='%23E50914'/%3E%3Ctext y='.9em' font-size='72' font-family='Arial Black' fill='white' x='10'%3EZ%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- External stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav class="navbar">
+
+    <!-- Netflix SVG logo ) -->
+    <a href="#home" class="navbar__logo" aria-label="Netflix">
+      <img src="images/Netflix_Logo_RGB.png" alt="logo" class="logo">
+    </a>
+
+    <!-- Navigation links -->
+    <ul class="navbar__links">
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#trailer">Trailer</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="https://zaio.io" target="_blank" rel="noopener">About</a></li>
+    </ul>
+
+    <!-- Sign in button -->
+    <button class="btn-signin">Sign In</button>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section class="hero" id="home">
+
+    <!-- Streaming badge -->
+    <span class="hero__badge">&#127891; Now Streaming &mdash; Learn to Code</span>
+
+    <!-- Main headline -->
+    <h1 class="hero__title">
+      The Future <span>Belongs</span><br>to Coders.
+    </h1>
+
+    <!-- Sub headline -->
+    <p class="hero__sub">
+      Unlimited access to world class coding courses, bootcamps,
+      and career support &mdash; all in one place.
+    </p>
+
+    <!-- Meta chips -->
+    <div class="hero__meta">
+      <span>&#127757; Remote-first</span>
+      <span>&#128187; 50+ Courses</span>
+      <span>&#127942; Job Guarantee</span>
+      <span>&#128241; Mobile-ready</span>
+    </div>
+
+    <!-- CTA -->
+    <a href="#get-started" class="btn-cta btn-cta--hero">Get Started Free &rarr;</a>
+  </section>
+
+  <!-- ============================================================
+       GET STARTED SECTION
+  ============================================================ -->
+  <section class="get-started" id="get-started">
+    <h2>Start Your Coding Journey</h2>
+    <p>Create your free account and get instant access to career-ready courses.</p>
+
+    <!-- Registration form labels, inputs, select, button -->
+    <form onsubmit="return false;">
+
+      <!-- Row 1 -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="Banele" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Banele@example.com" required />
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Min. 8 characters" required />
+        </div>
+        <div class="form-group">
+          <label for="track">Learning Track</label>
+          <select id="track">
+            <option value="">Choose a track&hellip;</option>
+            <option>Full Stack Web Development</option>
+            <option>Data Science &amp; AI</option>
+            <option>Cloud &amp; DevOps</option>
+            <option>Cybersecurity</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-cta">Create My Free Account</button>
+      <p class="form-note">No credit card required. Cancel anytime.</p>
+    </form>
+  </section>
+
+  <!-- ============================================================
+       FEATURES STRIP
+  ============================================================ -->
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon">&#127919;</div>
+      <h3>Project-Based Learning</h3>
+      <p>Build real portfolio projects from day one &mdash; no fluff, just code that works.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">&#128104;&#8205;&#127979;</div>
+      <h3>Live Mentorship</h3>
+      <p>Weekly live sessions with senior developers who've worked at top tech companies.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">&#128188;</div>
+      <h3>Job Placement</h3>
+      <p>Our hiring partners are actively recruiting Zaio grads &mdash; we connect you directly.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">&#127760;</div>
+      <h3>Learn Anywhere</h3>
+      <p>Fully online and mobile-friendly. Study on your schedule, from anywhere on the continent.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       VIDEO / TRAILER SECTION
+  ============================================================ -->
+  <section class="video-section" id="trailer">
+    <p class="section-label">Watch Before You Commit</p>
+    <h2>See Zaio in Action</h2>
+    <p>Watch a preview of our Full Stack Web Development bootcamp and see how we teach.</p>
+
+    <!-- HTML5 video element with poster, controls & fallback -->
+    <div class="video-wrapper">
+      <video
+        controls
+        poster="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=80"
+        preload="metadata"
+        aria-label="Zaio coding bootcamp trailer"
+      >
+        
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+      
+      </video>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       COURSES TABLE
+  ============================================================ -->
+  <section class="courses-section" id="courses">
+    <p class="section-label">What We Offer</p>
+    <h2>Our Course Calendar</h2>
+
+    <table class="course-table" aria-label="Zaio course schedule">
+      <thead>
+        <tr>
+          <th>Course Name</th>
+          <th>Duration</th>
+          <th>Start Date</th>
+          <th>Level</th>
+          <th>Format</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Full Stack Web Development</td>
+          <td>6 months</td>
+          <td>3 Feb 2025</td>
+          <td><span class="badge badge-beginner">Beginner</span></td>
+          <td>Online</td>
+        </tr>
+        <tr>
+          <td>Data Science &amp; Machine Learning</td>
+          <td>5 months</td>
+          <td>10 Mar 2025</td>
+          <td><span class="badge badge-inter">Intermediate</span></td>
+          <td>Online</td>
+        </tr>
+        <tr>
+          <td>Cloud Engineering (AWS/Azure)</td>
+          <td>4 months</td>
+          <td>1 Apr 2025</td>
+          <td><span class="badge badge-inter">Intermediate</span></td>
+          <td>Online</td>
+        </tr>
+        <tr>
+          <td>Cybersecurity Fundamentals</td>
+          <td>3 months</td>
+          <td>5 May 2025</td>
+          <td><span class="badge badge-beginner">Beginner</span></td>
+          <td>Online</td>
+        </tr>
+        <tr>
+          <td>React Advanced Patterns</td>
+          <td>2 months</td>
+          <td>2 Jun 2025</td>
+          <td><span class="badge badge-advanced">Advanced</span></td>
+          <td>Online</td>
+        </tr>
+        <tr>
+          <td>DevOps &amp; CI/CD Bootcamp</td>
+          <td>3 months</td>
+          <td>7 Jul 2025</td>
+          <td><span class="badge badge-advanced">Advanced</span></td>
+          <td>Online</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============================================================
+       FAQ SECTION
+       Collapsible-->
+  <section class="faq" id="faq">
+    <p class="section-label">Got Questions?</p>
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-list">
+
+      <!-- Q1 -->
+      <details>
+        <summary>What is Zaio?</summary>
+        <p>
+          Zaio is an online coding school built for Africans, by Africans. We offer
+          project-based bootcamps in web development, data science, cloud, and
+          cybersecurity &mdash; all designed to get you job-ready in months, not years.
+        </p>
+      </details>
+
+      <!-- Q2 -->
+      <details>
+        <summary>How much does Zaio cost?</summary>
+        <p>
+          Zaio offers flexible pricing starting at no upfront cost via our Income Share
+          Agreement (ISA). You only pay once you land a job above the minimum threshold.
+          Flat fee and monthly plans are also available &mdash; visit zaio.io/pricing for rates.
+        </p>
+      </details>
+
+      <!-- Q3 -->
+      <details>
+        <summary>Do I need prior coding experience to join?</summary>
+        <p>
+          Not at all! Our beginner tracks start from absolute scratch &mdash; HTML, CSS, and
+          the fundamentals of programming. If you can use a smartphone, you can start
+          coding with Zaio.
+        </p>
+      </details>
+
+      <!-- Q4 -->
+      <details>
+        <summary>How long does it take to complete a bootcamp?</summary>
+        <p>
+          Bootcamps range from 2 to 6 months depending on the track. Most students study
+          15&ndash;20 hours per week. Our self-paced option lets you go faster or slower
+          to suit your schedule.
+        </p>
+      </details>
+
+      <!-- Q5 -->
+      <details>
+        <summary>Is there live support or mentorship?</summary>
+        <p>
+          Yes! Every student gets weekly live sessions with senior developers, a private
+          Discord community, and on-demand code reviews. You&rsquo;re never coding alone
+          at Zaio.
+        </p>
+      </details>
+
+      <!-- Q6 -->
+      <details>
+        <summary>Will Zaio help me find a job?</summary>
+        <p>
+          Absolutely. Our careers team helps you build your portfolio, prep for technical
+          interviews, and connects you with our hiring partner network across Africa and
+          beyond. Many grads receive offers within 90 days of graduating.
+        </p>
+      </details>
+
+      <!-- Q7 -->
+      <details>
+        <summary>Can I access Zaio on my phone?</summary>
+        <p>
+          Yes! The Zaio platform is fully mobile-responsive. Watch lectures, complete
+          challenges, and chat with mentors right from your smartphone or tablet.
+        </p>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="#">Web Development</a></li>
+          <li><a href="#">Data Science</a></li>
+          <li><a href="#">Cloud &amp; DevOps</a></li>
+          <li><a href="#">Cybersecurity</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Zaio</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Help Centre</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Settings</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <!-- Netflix SVG logo repeated in footer -->
+      <a href="#home" aria-label="Netflix">
+  <img src="images/Netflix_Logo_RGB.png" alt="Netflix Logo" class="footer-logo">
+</a>
+      <span>&copy; 2025 Zaio Technologies (Pty) Ltd. All rights reserved.</span>
+      
+  </footer>
+
+</body>
+</html>
